@@ -1,0 +1,16 @@
+{
+  "name": "宁夏方言等级测试",
+  "short_name": "宁夏方言",
+  "description": "25 道题测测你的宁夏话，附词源考据与成绩海报。",
+  "lang": "zh-CN",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FDF6E7",
+  "theme_color": "#8E2A1F",
+  "icons": [
+    { "src": "assets/img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
