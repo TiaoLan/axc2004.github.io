@@ -1,7 +1,7 @@
 /* 宁夏方言等级测试 · Service Worker
    策略：页面走「网络优先」（保证更新及时），静态资源走「缓存优先」（离线可玩）。
    改动资源后请把 CACHE 版本号 +1，否则老用户会一直吃旧缓存。 */
-const CACHE = 'nxq-v1';
+const CACHE = 'nxq-v2';
 
 const PRECACHE = [
   './',

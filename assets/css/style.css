@@ -516,3 +516,35 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{
   .mode-btns .btn-main,.mode-btns .btn-ghost{padding:11px 8px;font-size:15px}
   .intro-girl{width:16vw;z-index:1;opacity:.92}
 }
+
+/* ========== 返回键 ========== */
+.back{
+  flex:0 0 auto;width:34px;height:34px;padding:0;border-radius:50%;cursor:pointer;
+  display:grid;place-items:center;
+  background:rgba(255,251,240,.88);
+  border:1px solid rgba(176,96,56,.32);
+  box-shadow:0 3px 10px rgba(90,50,20,.14);
+  transition:transform .16s ease,background .2s ease;
+}
+.back svg{
+  width:17px;height:17px;fill:none;
+  stroke:#8E2A1F;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;
+}
+.back:active{transform:scale(.92);background:rgba(255,244,224,.98)}
+.back.back-float{
+  position:absolute;z-index:8;
+  top:calc(env(safe-area-inset-top) + 2.4vh);
+  left:clamp(12px,4vw,22px);
+  background:rgba(255,252,244,.9);
+  border-color:rgba(176,96,56,.45);
+  backdrop-filter:blur(4px);
+}
+
+/* 窄屏：顶栏三个控件要挤进一行，收一收内边距 */
+@media (max-width:360px){
+  .topbar{gap:6px}
+  .topbar .pill{padding:6px 10px;gap:4px}
+  .back{width:31px;height:31px}
+  .back svg{width:15px;height:15px}
+  .mute{width:31px;height:31px;margin-left:4px}
+}

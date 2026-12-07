@@ -880,6 +880,22 @@
     toast('接着上次，第 ' + (state.i + 1) + ' 题');
   }
 
+  /* ===================== 返回 ===================== */
+  function goHome(msg) {
+    // 中途退出先把进度落盘，封面就会出现「接着答」
+    if (state.order.length && state.i < state.order.length) saveSession();
+    clearTimeout(advanceTimer);
+    canSkip = false;
+    state.locked = true;
+    verdictToken += 1;
+    $('verdict').classList.remove('show');
+    $('streak').classList.remove('show');
+    $('sheet').classList.remove('open');
+    show('v-cover');
+    initResume();
+    if (msg) toast(msg);
+  }
+
   /* ===================== 交互绑定 ===================== */
   $('btnStart').addEventListener('click', () => {
     drum(0.8);
@@ -908,6 +924,12 @@
     $('sheet').classList.add('open');
   });
   $('btnCloseSheet').addEventListener('click', () => $('sheet').classList.remove('open'));
+  $('btnBackQuiz').addEventListener('click', e => {
+    e.stopPropagation();          // 别让这一下触发「点空白跳过」
+    goHome('进度已存，随时可以接着答');
+  });
+  $('btnBackIntro').addEventListener('click', () => goHome());
+  $('btnBackResult').addEventListener('click', () => goHome());
   $('btnPoster').addEventListener('click', openPoster);
   $('btnClosePoster').addEventListener('click', closePoster);
   $('btnCloseEgg').addEventListener('click', closeEgg);
